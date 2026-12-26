@@ -300,6 +300,84 @@ function scan(){fixEl(document.documentElement);}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl);});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 document.addEventListener('DOMContentLoaded',scan);window.addEventListener('load',scan);})();
 </script>
+
+<style id="premium-anim">
+/* Premium animation layer 2026-12-26 (lightweight, no libraries) */
+html{scroll-behavior:smooth}
+@keyframes srFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes srZoomIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes srGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes srPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes srFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes srRing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes srShine{from{left:-80%}to{left:130%}}
+.top{animation:srFadeUp .6s ease both}
+.hero .slider{animation:srZoomIn .9s cubic-bezier(.2,.8,.25,1) both}
+.slides{scroll-behavior:smooth}
+.slide img{animation:srFloat 7s ease-in-out infinite}
+.catnav,.strip{background-size:200% 200%!important;animation:srGrad 9s ease infinite}
+.save,.pct,.model-badge,.tag.free{animation:srPulse 2.2s ease-in-out infinite}
+.card,.cattile,.spotlight,.widebanner,.box,.step{transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease}
+.card:hover,.cattile:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(6,60,40,.22),0 0 0 1px rgba(212,175,55,.45)}
+.card img,.cattile img,.spot-media img{transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.card:hover img,.cattile:hover img{transform:scale(1.06)}
+.btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(6,60,40,.25);filter:brightness(1.05)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after{animation:srShine .8s ease}
+.reveal-init{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.25,1)}
+.reveal-init.revealed{opacity:1;transform:none}
+.stickybar{animation:srFadeUp .7s .35s ease both}
+.sr-wa-float{position:fixed;right:16px;bottom:86px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;animation:srRing 1.8s ease-out infinite,srFloat 3.5s ease-in-out infinite}
+@media(min-width:880px){.sr-wa-float{bottom:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-init{opacity:1;transform:none}}
+</style>
+
+<style id="premium-anim-2">
+/* Premium animation layer 2 — Split Text / Aurora / marquee / tilt (lightweight) */
+.sr-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0e7a52,#d9b44a,#e8760a);z-index:90;pointer-events:none}
+.hero{position:relative;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:-30px -10% auto;height:360px;z-index:-1;pointer-events:none;filter:blur(42px);opacity:.55;border-radius:50%}
+.hero::before{background:radial-gradient(circle at 20% 40%,rgba(18,138,92,.65),transparent 55%),radial-gradient(circle at 80% 20%,rgba(217,180,74,.55),transparent 52%),radial-gradient(circle at 55% 85%,rgba(20,184,166,.45),transparent 55%);animation:srAurora 11s ease-in-out infinite alternate}
+.hero::after{background:radial-gradient(circle at 75% 70%,rgba(232,118,10,.35),transparent 55%),radial-gradient(circle at 15% 80%,rgba(14,122,82,.5),transparent 55%);animation:srAurora 14s ease-in-out infinite alternate-reverse}
+@keyframes srAurora{from{transform:translate3d(-3%,-2%,0) rotate(-3deg) scale(1)}to{transform:translate3d(3%,4%,0) rotate(4deg) scale(1.12)}}
+.slide .t .sr-word,.widebanner .t .sr-word{display:inline-block;opacity:0;transform:translateY(18px) rotateX(55deg);transform-origin:50% 100%;animation:srWordIn .65s cubic-bezier(.2,.9,.25,1.2) forwards}
+@keyframes srWordIn{to{opacity:1;transform:none}}
+.sr-marquee{overflow:hidden;margin:16px 0 2px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(90deg,var(--green),#0e7a52,var(--green));color:#eafaf1;box-shadow:0 8px 22px rgba(6,60,40,.18)}
+.sr-marquee-track{display:flex;width:max-content;animation:srMarquee 26s linear infinite}
+.sr-marquee:hover .sr-marquee-track{animation-play-state:paused}
+.sr-marquee span{padding:9px 18px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.sr-marquee span::after{content:"✦";margin-left:36px;color:#f0d47a}
+@keyframes srMarquee{to{transform:translateX(-50%)}}
+.trust .t{opacity:0;transform:translateY(16px) scale(.96)}
+.trust .t.sr-pop{animation:srPop .6s cubic-bezier(.2,.9,.3,1.35) forwards}
+@keyframes srPop{to{opacity:1;transform:none}}
+.trust .t svg{transition:transform .35s ease}
+.trust .t:hover svg{transform:scale(1.18) rotate(-6deg)}
+.card.sr-tilting{transition:transform .08s ease-out,box-shadow .2s ease;will-change:transform}
+.card .ph,.cattile,.spot-main,.widebanner{background:linear-gradient(100deg,#e7eee9 40%,#f7faf7 50%,#e7eee9 60%);background-size:200% 100%;animation:srShimmer 1.6s linear infinite}
+.card .ph img,.cattile img,.spot-main img,.widebanner img{opacity:0;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.25,1)}
+img.sr-loaded{opacity:1!important}
+@keyframes srShimmer{to{background-position:-200% 0}}
+details summary{list-style:none;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--surface2);color:var(--green2);font-size:19px;transition:transform .35s ease,background .35s ease}
+details[open] summary::after{transform:rotate(45deg);background:var(--gold-soft)}
+details[open] p{animation:srFaqIn .45s ease both}
+@keyframes srFaqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.scrim.open{animation:srFade .3s ease both}
+.drawer.open{animation:srDrawerIn .45s cubic-bezier(.2,.85,.25,1) both}
+@keyframes srFade{from{opacity:0}to{opacity:1}}
+@keyframes srDrawerIn{from{transform:translateX(105%)}to{transform:none}}
+.citem{animation:srFadeUp .4s ease both}
+.toast{transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+.sr-top{position:fixed;left:16px;bottom:86px;z-index:59;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--green2);font-size:21px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(6,60,40,.22);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.sr-top.show{opacity:1;transform:none;pointer-events:auto}
+@media(min-width:880px){.sr-top{bottom:24px}}
+@media(prefers-reduced-motion:reduce){.trust .t{opacity:1;transform:none}.card .ph img,.cattile img,.spot-main img,.widebanner img{opacity:1}.slide .t .sr-word,.widebanner .t .sr-word{opacity:1;transform:none}}
+</style>
+<noscript><style>.trust .t{opacity:1;transform:none}.card .ph img,.cattile img,.spot-main img,.widebanner img{opacity:1}</style></noscript>
 </head>
 <body>
 
@@ -1558,5 +1636,118 @@ document.addEventListener('DOMContentLoaded',scan);window.addEventListener('load
   updateOrderPreview();
 })();
 </script>
+
+<script id="premium-anim-js">
+(function(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=document.querySelectorAll('section,.card,.cattile,.spotlight,.widebanner,.step,.box');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(el,i){el.classList.add('reveal-init');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+ }
+ var a=document.createElement('a');a.className='sr-wa-float';a.href='https://wa.me/8801641492335';a.setAttribute('aria-label','WhatsApp');a.textContent='\u{1F4AC}';document.body.appendChild(a);
+})();
+</script>
+
+<script id="premium-anim-2-js">
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ /* scroll progress + back to top */
+ var bar=document.createElement('div');bar.className='sr-progress';document.body.appendChild(bar);
+ var topBtn=document.createElement('button');topBtn.className='sr-top';topBtn.type='button';topBtn.setAttribute('aria-label','উপরে যান');topBtn.textContent='↑';document.body.appendChild(topBtn);
+ topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+ function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var y=window.scrollY||h.scrollTop;bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';topBtn.classList.toggle('show',y>650)}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ /* image shimmer -> fade in when loaded */
+ document.querySelectorAll('.card .ph img,.cattile img,.spot-main img,.widebanner img').forEach(function(img){
+   function done(){img.classList.add('sr-loaded')}
+   if(img.complete&&img.naturalWidth)done();else{img.addEventListener('load',done);img.addEventListener('error',done)}
+ });
+ if(reduce)return;
+ /* Split-text hero headlines: split by WORDS only (Bengali conjunct-safe) */
+ document.querySelectorAll('.slide .t,.widebanner .t').forEach(function(el){
+   var text=el.textContent.trim();if(!text)return;
+   el.setAttribute('aria-label',text);el.textContent='';
+   text.split(/\s+/).forEach(function(w,i){
+     var sp=document.createElement('span');sp.className='sr-word';sp.setAttribute('aria-hidden','true');
+     sp.textContent=w;sp.style.animationDelay=(i*90)+'ms';el.appendChild(sp);el.appendChild(document.createTextNode(' '));
+   });
+ });
+ /* marquee strip after trust badges */
+ var trust=document.querySelector('.trust');
+ if(trust){
+   var items=['সারা বাংলাদেশে ফ্রি ডেলিভারি','ক্যাশ অন ডেলিভারি','বেশিরভাগ মডেলে ৬ মাসের রিপ্লেসমেন্ট ওয়ারেন্টি','ফ্রি রুকইয়াহ সাপোর্ট','ঘরে বসে অর্ডার করুন'];
+   var mq=document.createElement('div');mq.className='sr-marquee';mq.setAttribute('aria-hidden','true');
+   var track=document.createElement('div');track.className='sr-marquee-track';
+   for(var r=0;r<2;r++)items.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;track.appendChild(sp)});
+   mq.appendChild(track);trust.parentNode.insertBefore(mq,trust.nextSibling);
+ }
+ /* trust badges pop-in stagger + warranty counter (৬ মাস) */
+ var badges=document.querySelectorAll('.trust .t');
+ function popBadges(){badges.forEach(function(b,i){b.style.animationDelay=(i*130)+'ms';b.classList.add('sr-pop')});
+   badges.forEach(function(b){var sp=b.querySelector('span');if(!sp||sp.textContent.indexOf('৬ মাসের')<0)return;
+     var original=sp.textContent;var bn=['০','১','২','৩','৪','৫','৬'];var start=null;
+     function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);var n=Math.round(p*6);
+       sp.textContent=original.replace('৬',bn[n]);if(p<1)requestAnimationFrame(step);else sp.textContent=original}
+     requestAnimationFrame(step);
+   });
+ }
+ if('IntersectionObserver' in window&&trust){
+   var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){popBadges();io2.disconnect()}})},{threshold:.25});
+   io2.observe(trust);
+ }else popBadges();
+ if(!fine)return;
+ /* magnetic primary buttons (desktop) */
+ document.querySelectorAll('.btn-buy,.btn-wa,.btn-gold').forEach(function(btn){
+   btn.addEventListener('mousemove',function(e){var r=btn.getBoundingClientRect();
+     var x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.28;
+     btn.style.transform='translate('+x+'px,'+y+'px) scale(1.03)'});
+   btn.addEventListener('mouseleave',function(){btn.style.transform=''});
+ });
+ /* product card tilt (desktop) */
+ document.querySelectorAll('.card').forEach(function(card){
+   card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();
+     var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+     card.classList.add('sr-tilting');
+     card.style.transform='perspective(800px) rotateX('+(-py*5)+'deg) rotateY('+(px*6)+'deg) translateY(-6px)'});
+   card.addEventListener('mouseleave',function(){card.classList.remove('sr-tilting');card.style.transform=''});
+ });
+})();
+</script>
+
+<style id="premium-color-layer">
+/* Premium emerald + gold palette — 26 Dec 2026 */
+:root{
+ --bg:#f6f1e3; --surface:#fffdf6; --surface2:#e9f0e4; --ink:#12251c; --muted:#52665a;
+ --line:#ddd3b8; --green:#063d2b; --green2:#0a5c40; --green-bright:#0e7a52;
+ --gold:#b98a1d; --gold-soft:#f3e5bd; --orange:#c96a08; --orange-d:#a85604;
+ --wa:#128c4a; --shadow:0 10px 30px rgba(6,61,43,.14);
+}
+@media (prefers-color-scheme: dark){
+ :root{--bg:#07140f;--surface:#10241a;--surface2:#173325;--ink:#f2ecd9;--muted:#b8c4ae;--line:#33503e;--green:#0a5c40;--green2:#2fae7d;--gold:#e3c15c;--gold-soft:#332a12;--shadow:0 10px 30px rgba(0,0,0,.45)}
+}
+body{background:linear-gradient(180deg,#f8f3e4 0%,#f3efe0 45%,#eef2e2 100%)}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#07140f,#0a1d14)}}
+.strip{background:linear-gradient(90deg,#04291d,#063d2b 50%,#04291d);color:#f3e5bd}
+.strip b{color:#f0d47a}
+header.top{background:linear-gradient(180deg,#fffdf6,#faf3dd);border-bottom:2px solid #d9b44a;box-shadow:0 6px 24px rgba(6,61,43,.14)}
+.catbar{background:linear-gradient(90deg,#04291d,#0a5c40 55%,#063d2b)}
+.catbar a,.catnav a{color:#f7ecc8}
+.hero{background:radial-gradient(120% 140% at 80% 0%,rgba(217,180,74,.35),transparent 55%),linear-gradient(135deg,#04291d,#063d2b 55%,#0a5c40)}
+.card,.cattile,.box{background:var(--surface);border:1px solid #e3d5a8;box-shadow:0 8px 26px rgba(6,61,43,.12)}
+.card:hover{border-color:#d9b44a;box-shadow:0 16px 38px rgba(6,61,43,.20),0 0 0 1px rgba(217,180,74,.35)}
+.btn-buy{background:linear-gradient(135deg,#c96a08,#9c4f03);color:#fff;box-shadow:0 6px 18px rgba(201,106,8,.35)}
+.btn-buy:hover{background:linear-gradient(135deg,#c96a08,#a85604)}
+.btn-green,.btn-wa{background:linear-gradient(135deg,#0e7a52,#063d2b);color:#fff;box-shadow:0 6px 18px rgba(6,61,43,.30)}
+.btn-gold{background:linear-gradient(135deg,#f0d47a,#c9a227);color:#2b2103;box-shadow:0 6px 18px rgba(185,138,29,.35)}
+.btn-call{background:#fffdf6;color:#063d2b;border:1.5px solid #d9b44a}
+.badge,.model-badge,.code-chip,.chip{background:linear-gradient(135deg,#f3e5bd,#e8d18a);color:#4a3803;border:1px solid #d9b44a}
+.price,.big{color:#063d2b}
+footer,.foot{background:linear-gradient(180deg,#063d2b,#04291d);color:#e9f0e4}
+footer a,.foot a{color:#f0d47a}
+h1,h2,h3{color:#063d2b}
+@media (prefers-color-scheme: dark){h1,h2,h3,.price,.big{color:#f0d47a}header.top{background:linear-gradient(180deg,#10241a,#0a1d14)}}
+</style>
 </body>
 </html>
